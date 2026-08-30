@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы — Spice House</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Хедер -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-title">Spice House</span>
+                <span class="logo-slogan">Дом, где рождается вкус</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.php">Каталог</a></li>
+                    <li><a href="recipes.html">Рецепты</a></li>
+                    <li><a href="delivery.html">Доставка</a></li>
+                    <li><a href="reviews.html" class="active">Отзывы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <span>🔍</span>
+                <a href="profile.php#tab-wishlist" style="text-decoration: none; color: inherit;" title="Избранное"><span>🤍</span></a>
+                <span onclick="openCartModal()" style="cursor: pointer;">🛒 (<span id="header-cart-count">0</span>)</span>
+                <a href="profile.php" style="text-decoration: none; color: inherit;"><span>👤</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-баннер -->
+    <section class="reviews-hero">
+        <div class="container">
+            <h1>Отзывы наших клиентов</h1>
+            <p>Ваше мнение помогает нам становиться лучше и радовать вас каждый день.</p>
+        </div>
+    </section>
+
+    <!-- Рейтинг магазина -->
+    <section class="rating-summary">
+        <div class="container rating-summary-inner">
+            <div class="rating-score">
+                <div class="rating-number">4.9</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="rating-total">На основе 1 245 отзывов</div>
+                <div class="rating-recommend">98% покупателей рекомендуют нас</div>
+            </div>
+            <div class="rating-bars">
+                <div class="bar-row">
+                    <span class="star-label">5 звезд</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+                    <span class="percent">90%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="star-label">4 звезды</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 8%;"></div></div>
+                    <span class="percent">8%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="star-label">3 звезды</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 1%;"></div></div>
+                    <span class="percent">1%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="star-label">2 звезды</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 0.5%;"></div></div>
+                    <span class="percent">&lt; 1%</span>
+                </div>
+                <div class="bar-row">
+                    <span class="star-label">1 звезда</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 0.5%;"></div></div>
+                    <span class="percent">&lt; 1%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Список отзывов -->
+    <section class="reviews-list-section">
+        <div class="container">
+            <div class="reviews-page-grid">
+                <div class="full-review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">А</div>
+                        <div class="reviewer-info">
+                            <h4>Алексей П.</h4>
+                            <span>Проверенный покупатель</span>
+                        </div>
+                        <span class="review-date">12.08.2026</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-tags">
+                        <span>Смесь для барбекю</span>
+                        <span>Доставка</span>
+                    </div>
+                    <p class="review-text">Заказывал смесь для барбекю — невероятный аромат! Доставка быстрая, упаковка стильная. Теперь только к вам.</p>
+                    <div class="review-footer">
+                        <span class="like-btn">Полезно (12)</span>
+                    </div>
+                </div>
+
+                <div class="full-review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">М</div>
+                        <div class="reviewer-info">
+                            <h4>Мария В.</h4>
+                            <span>Проверенный покупатель</span>
+                        </div>
+                        <span class="review-date">10.08.2026</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-tags">
+                        <span>Шафран иранский</span>
+                        <span>Качество</span>
+                    </div>
+                    <p class="review-text">Шафран просто великолепный! Настоящий, качественный, плов с ним получился идеальным. Очень рада, что нашла этот магазин.</p>
+                    <div class="review-footer">
+                        <span class="like-btn">Полезно (8)</span>
+                    </div>
+                </div>
+
+                <div class="full-review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">Е</div>
+                        <div class="reviewer-info">
+                            <h4>Евгений С.</h4>
+                            <span>Проверенный покупатель</span>
+                        </div>
+                        <span class="review-date">05.08.2026</span>
+                    </div>
+                    <div class="review-stars">★★★★☆</div>
+                    <div class="review-tags">
+                        <span>Сванская соль</span>
+                    </div>
+                    <p class="review-text">Сванская соль теперь всегда на моем столе. Добавляю и в мясо, и в салаты. Заказ пришел хорошо упакованным.</p>
+                    <div class="review-footer">
+                        <span class="like-btn">Полезно (5)</span>
+                    </div>
+                </div>
+
+                <div class="full-review-card">
+                    <div class="review-header">
+                        <div class="reviewer-avatar">О</div>
+                        <div class="reviewer-info">
+                            <h4>Ольга Н.</h4>
+                            <span>Проверенный покупатель</span>
+                        </div>
+                        <span class="review-date">01.08.2026</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-tags">
+                        <span>Смесь для глинтвейна</span>
+                        <span>Упаковка</span>
+                    </div>
+                    <p class="review-text">Шикарная смесь для глинтвейна. Готовили вечером на даче — аромат на весь дом. Обязательно попробую и другие смеси.</p>
+                    <div class="review-footer">
+                        <span class="like-btn">Полезно (15)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма отзыва -->
+    <section class="review-form-section">
+        <div class="container form-container">
+            <div class="form-box">
+                <h2 style="text-align:center; color:var(--paprika-red); margin-bottom: 20px;">Поделитесь своими впечатлениями</h2>
+                <form class="spice-form">
+                    <div class="form-row">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="E-mail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <select required>
+                            <option value="" disabled selected>Выберите купленный товар</option>
+                            <option value="Копченая паприка">Копченая паприка</option>
+                            <option value="Куркума индийская">Куркума индийская</option>
+                            <option value="Розмарин (иглы)">Розмарин (иглы)</option>
+                            <option value="Сумах натуральный">Сумах натуральный</option>
+                            <option value="Соль Черный трюфель">Соль "Черный трюфель"</option>
+                            <option value="Смесь для глинтвейна">Смесь для глинтвейна</option>
+                            <option value="Прованские травы">Прованские травы</option>
+                            <option value="Перец черный">Перец черный</option>
+                            <option value="Карри нежная">Карри нежная</option>
+                            <option value="Корица (палочки)">Корица (палочки)</option>
+                            <option value="Розовая соль">Розовая соль</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="Ваш отзыв..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-terracotta btn-full">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo-title" style="color: var(--turmeric-gold); margin-bottom: 10px;">Spice House</div>
+                    <p style="font-size: 14px; margin-bottom: 15px;">Дом, где рождается вкус</p>
+                    <p>Подпишитесь на рассылку и получите скидку 10% на первый заказ:</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Ваш Email">
+                        <button type="submit" class="btn">Подписаться</button>
+                    </form>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Оплата и доставка</a></li>
+                        <li><a href="#">Возврат</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Как сделать заказ</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📞 +7 (495) 123-45-67</li>
+                        <li>✉️ info@spicehouse.ru</li>
+                        <li>📍 г. Москва, ул. Ароматная, д. 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Spice House. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая корзина -->
+    <div class="floating-cart" onclick="openCartModal()">
+        🛒 <span id="floating-cart-count" class="cart-badge">0</span>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content-box">
+            <span class="close-modal" onclick="closeModal('modal-overlay')">✖</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+</body>
+</html>

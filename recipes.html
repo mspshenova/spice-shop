@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепты — Готовим с ароматом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Хедер -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-title">Spice House</span>
+                <span class="logo-slogan">Дом, где рождается вкус</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.php">Каталог</a></li>
+                    <li><a href="recipes.html" class="active">Рецепты</a></li>
+                    <li><a href="delivery.html">Доставка</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <span>🔍</span>
+                <a href="profile.php#tab-wishlist" style="text-decoration: none; color: inherit;" title="Избранное"><span>🤍</span></a>
+                <span onclick="openCartModal()" style="cursor: pointer;">🛒 (<span id="header-cart-count">0</span>)</span>
+                <a href="profile.php" style="text-decoration: none; color: inherit;"><span>👤</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Баннер страницы «Рецепты» -->
+    <section class="recipes-banner">
+        <div class="banner-content">
+            <h1>Готовим с ароматом</h1>
+            <p>Откройте новые грани привычных блюд с нашими специями.</p>
+            <a href="#recipes-grid" class="btn">Смотреть все рецепты</a>
+        </div>
+    </section>
+
+    <!-- Сетка рецептов -->
+    <section class="recipes-section" id="recipes-grid">
+        <div class="container">
+            <h2>Ароматные рецепты</h2>
+            <p class="subtitle">Вдохновляющие кулинарные идеи со всего мира</p>
+
+            <div class="recipes-grid-full">
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r1.jfif" alt="Марокканский тажин с курицей">
+                        <span class="recipe-badge">Марокканская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Марокканский тажин с курицей</h3>
+                        <p class="recipe-desc">Нежное мясо с овощами и лимонами, томлёное с кумином, кориандром и шафраном.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 1 ч 30 мин</span>
+                            <span>📊 Средняя</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Смесь для тажина или кумин + кориандр.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="1">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r3.jfif" alt="Индийское карри с паниром">
+                        <span class="recipe-badge">Индийская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Индийское карри с паниром</h3>
+                        <p class="recipe-desc">Сливочное овощное карри с домашним сыром, приправленное куркумой, имбирём и чили.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 50 мин</span>
+                            <span>📊 Лёгкая</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Куркума индийская, карри, чили хлопья.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="2">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r4.jfif" alt="Пряный глинтвейн">
+                        <span class="recipe-badge">Европейская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Пряный глинтвейн с апельсином</h3>
+                        <p class="recipe-desc">Согревающий напиток с корицей, гвоздикой, бадьяном и цедрой цитрусовых.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 20 мин</span>
+                            <span>📊 Простой</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Смесь для глинтвейна, корица, бадьян.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="3">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r5.jfif" alt="Чили кон карне">
+                        <span class="recipe-badge">Мексиканская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Чили кон карне</h3>
+                        <p class="recipe-desc">Густое острое рагу из говяжьего фарша с красной фасолью, томатами и темным шоколадом.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 1 ч 10 мин</span>
+                            <span>📊 Средняя</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Орегано, кумин, кайенский перец.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="4">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r6.jfif" alt="Паста Карбонара">
+                        <span class="recipe-badge">Итальянская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Паста Карбонара с трюфелем</h3>
+                        <p class="recipe-desc">Классическая паста со сыровялеными щечками гуанчале, желтками и ароматом трюфеля.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 25 мин</span>
+                            <span>📊 Лёгкая</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Свежемолотый чёрный перец, мускатный орех.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="5">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r7.jfif" alt="Суп Том Ям">
+                        <span class="recipe-badge">Тайская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Тайский суп Том Ям</h3>
+                        <p class="recipe-desc">Кисло-острый суп на кокосовом молоке с тигровыми креветками, грибами и чили пастой.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 35 мин</span>
+                            <span>📊 Средняя</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Лемонграсс, листья каффир-лайма, галангал.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="6">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r8.jfif" alt="Греческий салат">
+                        <span class="recipe-badge">Греческая</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Греческий салат с фетой</h3>
+                        <p class="recipe-desc">Сочные спелые томаты, хрустящие огурцы, маслины Каламата и нежный сыр фета.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 15 мин</span>
+                            <span>📊 Простой</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Сушёный орегано, базилик, розовый перец.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="7">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r9.jfif" alt="Утиная грудка">
+                        <span class="recipe-badge">Французская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Утиная грудка под соусом Оранж</h3>
+                        <p class="recipe-desc">Нежная утиная грудка с цитрусово-пряным карамельным соусом.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 40 мин</span>
+                            <span>📊 Сложная</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Звёздчатый анис (бадьян), розмарин, тимьян.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="8">Смотреть рецепт</button>
+                    </div>
+                </article>
+
+                <article class="recipe-card-full">
+                    <div class="recipe-img-wrap">
+                        <img src="img/r10.jfif" alt="Чашушули">
+                        <span class="recipe-badge">Грузинская</span>
+                    </div>
+                    <div class="recipe-card-body">
+                        <h3>Грузинский чашушули</h3>
+                        <p class="recipe-desc">Острая тушёная телятина в собственном соку с томатами, луком и зеленью.</p>
+                        <div class="recipe-meta">
+                            <span>⏱️ 1 ч 00 мин</span>
+                            <span>📊 Средняя</span>
+                        </div>
+                        <div class="recipe-recommendation">
+                            💡 <strong>Специи:</strong> Хмели-сунели, уцхо-сунели, острый красный перец.
+                        </div>
+                        <button class="btn btn-recipe-open" data-recipe="9">Смотреть рецепт</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно для рецепта -->
+    <div class="modal-overlay" id="recipe-modal">
+        <div class="modal-content-box">
+            <span class="close-modal" id="close-recipe-modal">&times;</span>
+            <h2 class="modal-title" id="modal-recipe-title">Название рецепта</h2>
+            <div class="modal-desc" id="modal-recipe-meta" style="color: #666; font-size: 14px; margin-bottom: 20px; text-align: center;">Время / Сложность</div>
+            
+            <div class="modal-ingredients">
+                <h3 style="margin-bottom: 10px;">Ингредиенты:</h3>
+                <ul id="modal-recipe-ingredients"></ul>
+            </div>
+
+            <div class="modal-steps" style="margin-top: 20px;">
+                <h3 style="margin-bottom: 10px;">Приготовление:</h3>
+                <ol id="modal-recipe-steps" style="margin-left: 20px; padding-left: 10px;"></ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo-title" style="color: var(--turmeric-gold); margin-bottom: 10px;">Spice House</div>
+                    <p style="font-size: 14px; margin-bottom: 15px;">Дом, где рождается вкус</p>
+                    <p>Подпишитесь на рассылку и получите скидку 10% на первый заказ:</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Ваш Email">
+                        <button type="submit" class="btn">Подписаться</button>
+                    </form>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Оплата и доставка</a></li>
+                        <li><a href="#">Возврат</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Как сделать заказ</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📞 +7 (495) 123-45-67</li>
+                        <li>✉️ info@spicehouse.ru</li>
+                        <li>📍 г. Москва, ул. Ароматная, д. 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Spice House. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая корзины -->
+    <div class="floating-cart" onclick="openCartModal()">
+        🛒 <span id="floating-cart-count" class="cart-badge">0</span>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content-box">
+            <span class="close-modal" onclick="closeModal('modal-overlay')">✖</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+    <script>
+        const recipesData = {
+            "1": {
+                title: "Марокканский тажин с курицей",
+                meta: "⏱️ 1 ч 30 мин | 📊 Средняя",
+                ingredients: [
+                    "Куриные бедра — 800 г",
+                    "Соленые лимоны — 1 шт.",
+                    "Оливки без косточек — 100 г",
+                    "Лук репчатый — 2 шт.",
+                    "Куриный бульон — 300 мл",
+                    "Кумин, кориандр, куркума — по 1 ч.л.",
+                    "Свежая кинза — 1 пучок"
+                ],
+                steps: [
+                    "Смешайте специи с небольшим количеством масла и натрите куриные бедра.",
+                    "Обжарьте курицу в тажине (или глубокой сковороде) до золотистой корочки, затем выложите её.",
+                    "В той же посуде обжарьте нарезанный лук до мягкости.",
+                    "Верните курицу, добавьте нарезанный соленый лимон, оливки и залейте бульоном.",
+                    "Накройте крышкой и тушите на медленном огне 45-60 минут. Перед подачей посыпьте кинзой."
+                ]
+            },
+            "2": {
+                title: "Индийское карри с паниром",
+                meta: "⏱️ 50 мин | 📊 Лёгкая",
+                ingredients: [
+                    "Сыр панир (или адыгейский) — 400 г",
+                    "Томаты в собственном соку — 400 г",
+                    "Сливки (20%) — 150 мл",
+                    "Зеленый горошек — 150 г",
+                    "Смесь карри, куркума, гарам масала — по 1 ч.л.",
+                    "Свежий имбирь и чеснок — по 1 ст.л. (измельченные)"
+                ],
+                steps: [
+                    "Нарежьте сыр кубиками и слегка обжарьте на масле гхи (или сливочном).",
+                    "На другой сковороде обжарьте чеснок, имбирь и все специи в течение 1 минуты до появления яркого аромата.",
+                    "Добавьте измельченные томаты и тушите соус около 15 минут.",
+                    "Влейте сливки, добавьте горошек и обжаренный сыр.",
+                    "Тушите еще 5-7 минут на слабом огне. Подавайте с рисом басмати."
+                ]
+            },
+            "3": {
+                title: "Пряный глинтвейн с апельсином",
+                meta: "⏱️ 20 мин | 📊 Простой",
+                ingredients: [
+                    "Красное сухое вино — 1 бутылка (750 мл)",
+                    "Апельсин — 1 шт.",
+                    "Яблоко — 1 шт.",
+                    "Мед — 2-3 ст.л.",
+                    "Корица — 2 палочки",
+                    "Гвоздика — 5-6 бутонов",
+                    "Бадьян — 2 звездочки"
+                ],
+                steps: [
+                    "Нарежьте апельсин и яблоко крупными дольками.",
+                    "Влейте вино в кастрюлю, добавьте фрукты и все специи.",
+                    "Нагревайте на медленном огне примерно до 70-80°C. Напиток не должен закипеть!",
+                    "Снимите с огня, добавьте мед, накройте крышкой и дайте настояться 10 минут.",
+                    "Разлейте по кружкам через ситечко. Подавайте горячим."
+                ]
+            },
+            "4": {
+                title: "Чили кон карне",
+                meta: "⏱️ 1 ч 10 мин | 📊 Средняя",
+                ingredients: [
+                    "Говяжий фарш — 500 г",
+                    "Консервированная красная фасоль — 1 банка",
+                    "Томаты в собственном соку — 400 г",
+                    "Лук и болгарский перец — по 1 шт.",
+                    "Орегано, кумин, хлопья чили — по 1 ч.л.",
+                    "Темный горький шоколад — 20 г"
+                ],
+                steps: [
+                    "Обжарьте мелко нарезанный лук и перец до мягкости.",
+                    "Добавьте говяжий фарш и готовьте, разбивая комочки, пока мясо не потемнеет.",
+                    "Всыпьте все специи, перемешайте и готовьте 1 минуту.",
+                    "Добавьте размятые томаты и фасоль (без жидкости). Тушите на слабом огне 40 минут.",
+                    "За 5 минут до готовности добавьте кусочек темного шоколада — он придаст блюду глубокий цвет и вкус."
+                ]
+            },
+            "5": {
+                title: "Паста Карбонара с трюфелем",
+                meta: "⏱️ 25 мин | 📊 Лёгкая",
+                ingredients: [
+                    "Спагетти — 250 г",
+                    "Сыровяленые свиные щечки (гуанчале) — 120 г",
+                    "Сыр Пекорино Романо — 60 г",
+                    "Яичные желтки — 3 шт.",
+                    "Свежемолотый чёрный перец — 1 ч.л.",
+                    "Трюфельное масло — несколько капель (опционально)"
+                ],
+                steps: [
+                    "Отварите спагетти в подсоленной воде на 1 минуту меньше, чем указано на упаковке (аль денте).",
+                    "Пока варится паста, нарежьте гуанчале брусочками и вытопите жир на сковороде до хруста.",
+                    "В миске смешайте яичные желтки, мелко натёртый пекорино и обильное количество чёрного перца.",
+                    "Переложите спагетти в сковороду к гуанчале, добавив немного воды от варки пасты. Перемешайте.",
+                    "Снимите сковороду с огня (!), влейте яично-сырную смесь и интенсивно мешайте до образования кремового соуса. Добавьте каплю трюфельного масла."
+                ]
+            },
+            "6": {
+                title: "Тайский суп Том Ям",
+                meta: "⏱️ 35 мин | 📊 Средняя",
+                ingredients: [
+                    "Тигровые креветки — 300 г",
+                    "Грибы шампиньоны или цаогу — 150 г",
+                    "Кокосовое молоко — 400 мл",
+                    "Куриный бульон или вода — 400 мл",
+                    "Паста Том Ям — 2-3 ст.л.",
+                    "Лемонграсс, листья каффир-лайма, галангал",
+                    "Рыбный соус — 2 ст.л., сок 1 лайма"
+                ],
+                steps: [
+                    "Доведите бульон до кипения. Отбейте лемонграсс тупой стороной ножа, нарежьте галангал кружочками, порвите листья лайма и закиньте в бульон. Варите 5 минут.",
+                    "Добавьте пасту Том Ям и тщательно размешайте.",
+                    "Положите нарезанные грибы и влейте рыбный соус. Варите 3 минуты.",
+                    "Добавьте креветки и влейте кокосовое молоко. Доведите почти до кипения и снимите с огня.",
+                    "Влейте сок лайма, украсьте свежей кинзой и подавайте с рисом."
+                ]
+            },
+            "7": {
+                title: "Греческий салат с фетой",
+                meta: "⏱️ 15 мин | 📊 Простой",
+                ingredients: [
+                    "Спелые томаты — 3 шт.",
+                    "Огурцы — 2 шт.",
+                    "Сладкий красный перец — 1 шт.",
+                    "Красный лук — 0.5 шт.",
+                    "Маслины Каламата — 100 г",
+                    "Сыр Фета — 150 г",
+                    "Оливковое масло Extra Virgin — 3 ст.л.",
+                    "Сушеный орегано, соль, розовый перец"
+                ],
+                steps: [
+                    "Овощи (томаты, огурцы, перец) нарежьте крупными кусками.",
+                    "Красный лук нарежьте тонкими полукольцами.",
+                    "Смешайте овощи в миске, добавьте маслины (с косточкой или без).",
+                    "Щедро полейте салат качественным оливковым маслом и аккуратно перемешайте.",
+                    "Выложите сверху крупный ломоть феты, посыпьте сушеным орегано и свежемолотым розовым перцем."
+                ]
+            },
+            "8": {
+                title: "Утиная грудка под соусом Оранж",
+                meta: "⏱️ 40 мин | 📊 Сложная",
+                ingredients: [
+                    "Утиная грудка — 2 шт.",
+                    "Свежевыжатый сок 2 апельсинов",
+                    "Мёд — 1 ст.л.",
+                    "Сливочное масло — 30 г",
+                    "Бадьян — 1 звездочка",
+                    "Свежий розмарин — 1 веточка",
+                    "Соль, чёрный перец"
+                ],
+                steps: [
+                    "Сделайте на коже утиной грудки надрезы крест-накрест, не прорезая мясо. Посолите и поперчите.",
+                    "Положите грудку кожей вниз на ХОЛОДНУЮ сухую сковороду и включите средний огонь. Жарьте около 8 минут, пока вытапливается жир и кожа не станет хрустящей.",
+                    "Переверните мясо и жарьте ещё 3 минуты. Затем отправьте в духовку при 180°C на 5-8 минут для прожарки medium.",
+                    "Для соуса: в сотейнике смешайте апельсиновый сок, мёд, бадьян и розмарин. Уварите в два раза.",
+                    "Снимите соус с огня и вмешайте холодное сливочное масло до загустения. Полейте нарезанную утку соусом."
+                ]
+            },
+            "9": {
+                title: "Грузинский чашушули",
+                meta: "⏱️ 1 ч 00 мин | 📊 Средняя",
+                ingredients: [
+                    "Мякоть говядины или телятины — 600 г",
+                    "Лук репчатый — 3 шт.",
+                    "Томаты свежие или в с/с — 400 г",
+                    "Чеснок — 4 зубчика",
+                    "Свежая кинза и петрушка — большой пучок",
+                    "Хмели-сунели, уцхо-сунели — по 1 ч.л.",
+                    "Красный острый перец (молотый) — 0.5 ч.л."
+                ],
+                steps: [
+                    "Нарежьте мясо небольшими кусочками и обжарьте в глубокой сковороде или казане до румяной корочки.",
+                    "Добавьте мелко нарезанный лук и тушите вместе с мясом около 10 минут.",
+                    "Добавьте измельченные томаты (если свежие — снимите кожицу), накройте крышкой и тушите 40 минут в собственном соку.",
+                    "Всыпьте все специи, измельченный чеснок и рубленую зелень.",
+                    "Перемешайте, потомите еще 5 минут на слабом огне и подавайте горячим со свежим лавашом."
+                ]
+            }
+        };
+
+        const modal = document.getElementById('recipe-modal');
+        const closeModalBtn = document.getElementById('close-recipe-modal');
+        const recipeBtns = document.querySelectorAll('.btn-recipe-open');
+
+        const titleEl = document.getElementById('modal-recipe-title');
+        const metaEl = document.getElementById('modal-recipe-meta');
+        const ingredientsListEl = document.getElementById('modal-recipe-ingredients');
+        const stepsListEl = document.getElementById('modal-recipe-steps');
+
+        recipeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const recipeId = e.target.getAttribute('data-recipe');
+                const data = recipesData[recipeId];
+
+                if (data) {
+                    titleEl.textContent = data.title;
+                    metaEl.textContent = data.meta;
+                    
+                    ingredientsListEl.innerHTML = '';
+                    data.ingredients.forEach(ing => {
+                        const li = document.createElement('li');
+                        li.textContent = ing;
+                        li.style.marginBottom = "5px";
+                        ingredientsListEl.appendChild(li);
+                    });
+
+                    stepsListEl.innerHTML = '';
+                    data.steps.forEach(step => {
+                        const li = document.createElement('li');
+                        li.textContent = step;
+                        li.style.marginBottom = "10px";
+                        stepsListEl.appendChild(li);
+                    });
+
+                    modal.classList.add('active');
+                }
+            });
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

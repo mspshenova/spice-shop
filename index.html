@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice House — Магазин натуральных специй</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Хедер -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-title">Spice House</span>
+                <span class="logo-slogan">Дом, где рождается вкус</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="catalog.php">Каталог</a></li>
+                    <li><a href="recipes.html">Рецепты</a></li>
+                    <li><a href="delivery.html">Доставка</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <span>🔍</span>
+                <a href="profile.php#tab-wishlist" style="text-decoration: none; color: inherit;" title="Избранное"><span>🤍</span></a>
+                <span onclick="openCartModal()" style="cursor: pointer;">🛒 (<span id="header-cart-count">0</span>)</span>
+                <a href="profile.php" style="text-decoration: none; color: inherit;"><span>👤</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Блок Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Вкус начинается с аромата</h1>
+            <p>Натуральные специи, травы и смеси для ваших кулинарных открытий.</p>
+            <a href="catalog.php" class="btn">Перейти в каталог</a>
+        </div>
+    </section>
+
+    <!-- Категории -->
+    <section class="categories container">
+        <h2>Исследуйте мир вкусов</h2>
+        <p class="subtitle">Выбирайте по настроению или типу продукта</p>
+        <div class="cat-grid">
+            <div class="cat-card" onclick="window.location.href='catalog.php?category=blends'">
+                <img src="img/смеси специй.jfif" alt="Смеси специй">
+                <div class="cat-title">Смеси специй</div>
+            </div>
+            <div class="cat-card" onclick="window.location.href='catalog.php?category=salt-pepper'">
+                <img src="img/соль и перец.jfif" alt="Соль и перец">
+                <div class="cat-title">Соль и перец</div>
+            </div>
+            <div class="cat-card" onclick="window.location.href='catalog.php?category=herbs'">
+                <img src="img/травы.jfif" alt="Травы">
+                <div class="cat-title">Травы</div>
+            </div>
+            <div class="cat-card" onclick="window.location.href='catalog.php?category=exotic'">
+                <img src="img/экзотика.jfif" alt="Экзотика">
+                <div class="cat-title">Экзотика</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Новинки -->
+    <section class="products" id="new-arrivals">
+        <div class="container">
+            <h2>Новое поступление</h2>
+            <p class="subtitle">Пополните свою коллекцию свежими ароматами</p>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="img/копченая паприка.jfif" alt="Копченая паприка">
+                    <h3>Копченая паприка</h3>
+                    <p>Вес: 50 г</p>
+                    <div class="price">350 ₽</div>
+                    <button class="btn" onclick="addToCart('Копченая паприка', 350)">В корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="img/глинтвейн.jfif" alt="Смесь для глинтвейна">
+                    <h3>Смесь для глинтвейна</h3>
+                    <p>Вес: 100 г</p>
+                    <div class="price">420 ₽</div>
+                    <button class="btn" onclick="addToCart('Смесь для глинтвейна', 420)">В корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="img/соль.jfif" alt="Черный трюфель">
+                    <h3>Черный трюфель (соль)</h3>
+                    <p>Вес: 50 г</p>
+                    <div class="price">650 ₽</div>
+                    <button class="btn" onclick="addToCart('Черный трюфель (соль)', 650)">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Хиты продаж -->
+    <section class="products container" style="padding-top: 0; background-color: transparent;">
+        <h2>Выбор шеф-поваров</h2>
+        <p class="subtitle">То, что покупают чаще всего</p>
+        <div class="product-grid">
+            <div class="product-card">
+                <button class="btn quick-view" onclick="openQuickView('kurkuma')">Быстрый просмотр</button>
+                <img src="img/куркума индийская.jfif" alt="Куркума">
+                <h3>Куркума индийская</h3>
+                <p>⭐⭐⭐⭐⭐ (128 отзывов)</p>
+                <div class="price">280 ₽</div>
+                <button class="btn" onclick="addToCart('Куркума индийская', 280)">В корзину</button>
+            </div>
+            <div class="product-card">
+                <button class="btn quick-view" onclick="openQuickView('sumah')">Быстрый просмотр</button>
+                <img src="img/сумах.jfif" alt="Сумах">
+                <h3>Сумах натуральный</h3>
+                <p>⭐⭐⭐⭐⭐ (95 отзывов)</p>
+                <div class="price">310 ₽</div>
+                <button class="btn" onclick="addToCart('Сумах натуральный', 310)">В корзину</button>
+            </div>
+            <div class="product-card">
+                <button class="btn quick-view" onclick="openQuickView('rosemary')">Быстрый просмотр</button>
+                <img src="img/розмарин.jfif" alt="Розмарин">
+                <h3>Розмарин (иглы)</h3>
+                <p>⭐⭐⭐⭐☆ (84 отзыва)</p>
+                <div class="price">250 ₽</div>
+                <button class="btn" onclick="addToCart('Розмарин (иглы)', 250)">В корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-item">
+                <div class="feature-icon">🌿</div>
+                <h3>Натуральность</h3>
+                <p>Только честные продукты. Без добавок и усилителей вкуса.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">☀️</div>
+                <h3>Тепло</h3>
+                <p>Атмосфера домашней кухни и уюта в каждой упаковке.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌶️</div>
+                <h3>Вкус</h3>
+                <p>Яркие сочетания, которые вдохновляют на эксперименты.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Рецепты -->
+    <section class="recipes container">
+        <h2>Готовим с душой</h2>
+        <p class="subtitle">Идеи блюд и подборки специй к ним</p>
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <img src="img/блюдо 1.jfif" alt="Марокканский тажин">
+                <div class="recipe-content">
+                    <h3>Марокканский тажин</h3>
+                    <p>Специи: кумин, кориандр, шафран</p>
+                    <a href="recipes.html?recipe=1" class="btn">Смотреть рецепт</a>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="img/блюдо2.jfif" alt="Индийское карри">
+                <div class="recipe-content">
+                    <h3>Индийское карри</h3>
+                    <p>Специи: куркума, имбирь, чили</p>
+                    <a href="recipes.html?recipe=2" class="btn">Смотреть рецепт</a>
+                </div>
+            </div>
+            <div class="recipe-card">
+                <img src="img/блюдо3.jfif" alt="Пряный глинтвейн">
+                <div class="recipe-content">
+                    <h3>Пряный глинтвейн</h3>
+                    <p>Специи: корица, гвоздика, апельсин</p>
+                    <a href="recipes.html?recipe=3" class="btn">Смотреть рецепт</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews">
+        <div class="container">
+            <h2>Нам доверяют</h2>
+            <p class="subtitle">Отзывы наших покупателей</p>
+            
+            <div class="reviews-grid">
+                <div class="review-box">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">«Заказывал смесь для барбекю — невероятный аромат! Доставка быстрая, упаковка стильная. Теперь только к вам.»</p>
+                    <strong>Алексей П., Москва</strong>
+                </div>
+                <div class="review-box">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">«Шафран просто великолепный! Настоящий, качественный, плов с ним получился идеальным. Очень рада, что нашла этот магазин.»</p>
+                    <strong>Мария В., Санкт-Петербург</strong>
+                </div>
+                <div class="review-box">
+                    <div class="stars">★★★★☆</div>
+                    <p class="review-text">«Сванская соль теперь всегда на моем столе. Добавляю и в мясо, и в салаты. Заказ пришел хорошо упакованным.»</p>
+                    <strong>Евгений С., Казань</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo-title" style="color: var(--turmeric-gold); margin-bottom: 10px;">Spice House</div>
+                    <p style="font-size: 14px; margin-bottom: 15px;">Дом, где рождается вкус</p>
+                    <p>Подпишитесь на рассылку и получите скидку 10% на первый заказ:</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Ваш Email">
+                        <button type="submit" class="btn">Подписаться</button>
+                    </form>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Оплата и доставка</a></li>
+                        <li><a href="#">Возврат</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Как сделать заказ</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📞 +7 (495) 123-45-67</li>
+                        <li>✉️ info@spicehouse.ru</li>
+                        <li>📍 г. Москва, ул. Ароматная, д. 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Spice House. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая кнопка корзины -->
+    <div class="floating-cart" onclick="openCartModal()">
+        🛒 <span id="floating-cart-count" class="cart-badge">0</span>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content-box">
+            <span class="close-modal" onclick="closeModal('modal-overlay')">✖</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="script.js"></script>
+</body>
+</html>

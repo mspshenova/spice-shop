@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Spice House</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Подключение API Яндекс Карт  -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=37ed1709-4414-485f-bf89-fee2a5fb292a&lang=ru_RU" type="text/javascript"></script>
+</head>
+<body>
+
+    <!-- Хедер -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-title">Spice House</span>
+                <span class="logo-slogan">Дом, где рождается вкус</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.php">Каталог</a></li>
+                    <li><a href="recipes.html">Рецепты</a></li>
+                    <li><a href="delivery.html">Доставка</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contacts.html" class="active">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <span>🔍</span>
+                <a href="profile.php#tab-wishlist" style="text-decoration: none; color: inherit;" title="Избранное"><span>🤍</span></a>
+                <span onclick="openCartModal()" style="cursor: pointer;">🛒 (<span id="header-cart-count">0</span>)</span>
+                <a href="profile.php" style="text-decoration: none; color: inherit;"><span>👤</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-баннер -->
+    <section class="contacts-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Всегда на связи</h1>
+                <p>Мы открыты к диалогу и готовы ответить на любые вопросы — от выбора специй до доставки.</p>
+                <a href="#feedback-section" class="btn">Написать нам</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карточки контактов -->
+    <section class="contact-cards-section">
+        <div class="container">
+            <div class="cards-grid">
+                <!-- Карточка 1 -->
+                <div class="contact-card">
+                    <div class="card-icon">📞</div>
+                    <h3>Позвоните нам</h3>
+                    <p>+7 (495) 123-45-67 (городской)<br>+7 (900) 000-00-00 (WhatsApp, Viber)</p>
+                    <span class="work-time">Режим работы: с 9:00 до 21:00 (пн–вс).</span>
+                    <button class="btn btn-outline" onclick="openCallModal()">Заказать звонок</button>
+                </div>
+                <!-- Карточка 2 -->
+                <div class="contact-card">
+                    <div class="card-icon">✉️</div>
+                    <h3>Напишите нам</h3>
+                    <p>info@spicehouse.ru (общие)<br>wholesale@spicehouse.ru (опт)<br>support@spicehouse.ru (поддержка)</p>
+                    <span class="work-time">Время ответа: до 2 часов.</span>
+                </div>
+                <!-- Карточка 3 (бывшая 4) -->
+                <div class="contact-card">
+                    <div class="card-icon">📍</div>
+                    <h3>Приходите к нам</h3>
+                    <p>г. Москва, ул. Ароматная, д. 1, стр. 2</p>
+                    <span class="work-time">пн-пт 10:00–20:00, сб-вс 11:00–18:00</span>
+                    <a href="#map-section" class="btn btn-outline">Проложить маршрут</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Офис и магазин -->
+    <section class="shop-description-section">
+        <div class="container shop-flex">
+            <div class="shop-text">
+                <h2>Наш магазин — это место, где рождается вкус</h2>
+                <p>Мы не просто торгуем специями — мы создаём атмосферу. В нашем магазине вы можете потрогать, понюхать и попробовать все специи. Опытные консультанты помогут подобрать смесь под ваше блюдо. Здесь всегда пахнет корицей и ванилью, а на витринах — баночки из Индии, Марокко и Греции.</p>
+                <ul class="shop-features">
+                    <li>Дегустации специй в магазине.</li>
+                    <li>Консультации шеф-консультанта.</li>
+                    <li>Возможность заказать любую специю в фасовке по вашему весу.</li>
+                    <li>Мастер-классы по приготовлению блюд с пряностями (раз в месяц).</li>
+                </ul>
+            </div>
+            <div class="shop-image">
+                <img src="img/магазин.jfif" alt="Интерьер магазина Spice House">
+            </div>
+        </div>
+    </section>
+
+    <!-- Интерактивная карта -->
+    <section id="map-section" class="map-section">
+        <div class="container">
+            <h2>Как нас найти</h2>
+            <p class="subtitle">Мы находимся недалеко от станции метро «Ароматная» (выход №3). Рядом удобная парковка. Для пешеходов — маршрут через сквер.</p>
+            <div class="map-container">
+                <!-- Контейнер для отображения Яндекс Карт -->
+                <div id="map" style="width: 100%; height: 450px; border-radius: 12px; overflow: hidden;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- График работы -->
+    <section class="schedule-section">
+        <div class="container">
+            <h2>Когда мы работаем</h2>
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>День недели</th>
+                            <th>Время работы магазина</th>
+                            <th>Время работы колл-центра</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Понедельник</td><td>10:00 – 20:00</td><td>9:00 – 21:00</td></tr>
+                        <tr><td>Вторник</td><td>10:00 – 20:00</td><td>9:00 – 21:00</td></tr>
+                        <tr><td>Среда</td><td>10:00 – 20:00</td><td>9:00 – 21:00</td></tr>
+                        <tr><td>Четверг</td><td>10:00 – 20:00</td><td>9:00 – 21:00</td></tr>
+                        <tr><td>Пятница</td><td>10:00 – 20:00</td><td>9:00 – 21:00</td></tr>
+                        <tr class="weekend"><td>Суббота</td><td>11:00 – 18:00</td><td>10:00 – 18:00</td></tr>
+                        <tr class="weekend"><td>Воскресенье</td><td>11:00 – 18:00</td><td>10:00 – 18:00</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="schedule-note"><strong>Особые дни:</strong> магазин закрыт 1 января, 2 января, 9 мая. В остальные праздничные дни работаем по графику выходного дня.</p>
+        </div>
+    </section>
+
+    <!-- Форма обратной связи -->
+    <section id="feedback-section" class="feedback-section">
+        <div class="container form-container">
+            <div class="form-box">
+                <h2>Свяжитесь с нами прямо сейчас</h2>
+                <p class="subtitle">Заполните форму, и мы ответим вам в ближайшее время.</p>
+                
+                <form id="contact-feedback-form" class="spice-form">
+                    <div class="form-group">
+                        <select required>
+                            <option value="" disabled selected>Куда обращаетесь?</option>
+                            <option value="question">Вопрос о товаре</option>
+                            <option value="delivery">Доставка</option>
+                            <option value="return">Возврат</option>
+                            <option value="wholesale">Опт</option>
+                            <option value="collab">Сотрудничество</option>
+                            <option value="offer">Предложение</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="email" placeholder="E-mail" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <input type="tel" placeholder="Телефон">
+                        <input type="text" placeholder="Тема сообщения">
+                    </div>
+
+                    <textarea rows="6" placeholder="Опишите ваш вопрос или идею подробно…" required></textarea>
+                    
+                    <div class="form-group file-upload">
+                        <label class="btn btn-outline">
+                            Прикрепить файл
+                            <input type="file" style="display: none;">
+                        </label>
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" required>
+                        Даю согласие на обработку персональных данных.
+                    </label>
+
+                    <button type="submit" class="btn btn-submit">Отправить сообщение</button>
+                    <p class="trust-note">Мы ценим ваше время и отвечаем на все запросы в течение 24 часов. Если вы не получили ответ — проверьте папку «Спам» или позвоните нам.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Реквизиты -->
+    <section class="requisites-section">
+        <div class="container">
+            <h2>Реквизиты для договоров и документов</h2>
+            <div class="requisites-box">
+                <p><strong>ООО «Spice House»</strong></p>
+                <p>ИНН: 7712345678</p>
+                <p>КПП: 771201001</p>
+                <p>ОГРН: 1234567890123</p>
+                <p>Юридический адрес: г. Москва, ул. Ароматная, д. 1, стр. 2</p>
+                <p>Банковские реквизиты: по запросу на почту.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo-title" style="color: var(--turmeric-gold); margin-bottom: 10px;">Spice House</div>
+                    <p style="font-size: 14px; margin-bottom: 15px;">Дом, где рождается вкус</p>
+                    <p>Подпишитесь на рассылку и получите скидку 10% на первый заказ:</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Ваш Email">
+                        <button type="submit" class="btn">Подписаться</button>
+                    </form>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="delivery.html">Оплата и доставка</a></li>
+                        <li><a href="#">Возврат</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Как сделать заказ</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📞 +7 (495) 123-45-67</li>
+                        <li>✉️ info@spicehouse.ru</li>
+                        <li>📍 г. Москва, ул. Ароматная, д. 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Spice House. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая корзина -->
+    <div class="floating-cart" onclick="openCartModal()">
+        🛒 <span id="floating-cart-count" class="cart-badge">0</span>
+    </div>
+
+    <!-- Модальное окно (Общее) -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content-box">
+            <span class="close-modal" onclick="closeModal('modal-overlay')">✖</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    
+    <script>
+        ymaps.ready(initMap);
+
+        function initMap() {
+            // Создание карты с центром в Москве
+            var myMap = new ymaps.Map("map", {
+                center: [55.755864, 37.617698], // Введите здесь точные координаты вашего магазина [Широта, Долгота]
+                zoom: 16,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+
+            // Метка магазина с балуном
+            var myPlacemark = new ymaps.Placemark([55.755864, 37.617698], {
+                balloonContentHeader: '<strong>Spice House</strong>',
+                balloonContentBody: 'г. Москва, ул. Ароматная, д. 1, стр. 2<br><b>Тел:</b> +7 (495) 123-45-67',
+                balloonContentFooter: 'пн-пт 10:00–20:00, сб-вс 11:00–18:00',
+                hintContent: 'Магазин специй Spice House'
+            }, {
+                preset: 'islands#redDotIcon'
+            });
+
+            myMap.geoObjects.add(myPlacemark);
+            myMap.behaviors.disable('scrollZoom'); // Отключает зум при прокрутке колесом мыши
+        }
+    </script>
+</body>
+</html>

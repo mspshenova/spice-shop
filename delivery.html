@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доставка — Готовим с ароматом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Хедер -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-title">Spice House</span>
+                <span class="logo-slogan">Дом, где рождается вкус</span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.php">Каталог</a></li>
+                    <li><a href="recipes.html">Рецепты</a></li>
+                    <li><a href="delivery.html" class="active">Доставка</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <span>🔍</span>
+                 <a href="profile.php#tab-wishlist" style="text-decoration: none; color: inherit;" title="Избранное"><span>🤍</span></a>
+                <span onclick="openCartModal()" style="cursor: pointer;">🛒 (<span id="header-cart-count">0</span>)</span>
+               <a href="profile.php" style="text-decoration: none; color: inherit;"><span>👤</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой-баннер страницы -->
+    <section class="delivery-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Доставляем ароматы по всей стране</h1>
+                <p>Быстро, надёжно и бережно — чтобы ваши специи сохранили все свои свойства.</p>
+                <a href="#delivery-methods" class="btn">Перейти к способам доставки</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок «Способы доставки» -->
+    <section id="delivery-methods" class="delivery-methods-section">
+        <div class="container">
+            <h2>Способы доставки</h2>
+            <p class="subtitle">Выберите самый удобный для вас вариант</p>
+            
+            <div class="methods-grid">
+                <!-- Карточка 1 -->
+                <div class="method-card">
+                    <div class="method-icon">🚗</div>
+                    <h3>Курьерская доставка</h3>
+                    <p class="method-text">Доставка по Москве в пределах МКАД — 300 ₽. Заказы свыше 2500 ₽ — бесплатно. Доставка осуществляется на следующий день после оформления заказа.</p>
+                    <span class="method-meta">🕒 Ежедневно с 10:00 до 22:00</span>
+                </div>
+                <!-- Карточка 2 -->
+                <div class="method-card">
+                    <div class="method-icon">✉️</div>
+                    <h3>Почта России</h3>
+                    <p class="method-text">Отправляем заказы по всей России. Сроки доставки от 3 до 14 дней (зависит от удалённости региона). Тариф рассчитывается автоматически.</p>
+                    <span class="method-meta">📍 Трек-номер для отслеживания</span>
+                </div>
+                <!-- Карточка 3 -->
+                <div class="method-card">
+                    <div class="method-icon">📦</div>
+                    <h3>СДЭК и Boxberry</h3>
+                    <p class="method-text">Доставка до пункта выдачи или курьером на дом. Сроки — от 2 до 7 дней. Трекинг включён.</p>
+                    <span class="method-meta">🏢 Более 5000 пунктов выдачи</span>
+                </div>
+                <!-- Карточка 4 -->
+                <div class="method-card">
+                    <div class="method-icon">🏪</div>
+                    <h3>Самовывоз из магазина</h3>
+                    <p class="method-text">Бесплатно! Заберите свой заказ в нашем магазине по адресу: г. Москва, ул. Ароматная, д. 1.</p>
+                    <span class="method-meta">🕒 пн-пт 10:00–20:00, сб-вс 11:00–18:00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок «Стоимость доставки» -->
+    <section class="delivery-costs-section">
+        <div class="container">
+            <h2>Сколько стоит доставка</h2>
+            <p class="subtitle">Мы стараемся сделать доставку максимально доступной. Вот тарифы для разных способов:</p>
+            
+            <div class="table-responsive">
+                <table class="costs-table">
+                    <thead>
+                        <tr>
+                            <th>Зона / способ</th>
+                            <th>Почта России</th>
+                            <th>СДЭК / Boxberry</th>
+                            <th>Курьер (Москва)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Москва (внутри МКАД)</strong></td>
+                            <td>—</td>
+                            <td>280 ₽</td>
+                            <td>300 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Московская область</strong></td>
+                            <td>400 ₽</td>
+                            <td>350 ₽</td>
+                            <td>500 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Санкт-Петербург</strong></td>
+                            <td>380 ₽</td>
+                            <td>320 ₽</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Другие города</strong></td>
+                            <td>от 450 ₽</td>
+                            <td>от 400 ₽</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Дальний Восток</strong></td>
+                            <td>от 700 ₽</td>
+                            <td>от 650 ₽</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cost-accent">
+                <p>🎁 <strong>Бесплатная доставка</strong> при заказе от 2500 ₽ для Москвы и Московской области!</p>
+                <p>🎁 Для других городов — <strong>скидка 50%</strong> на доставку при заказе от 4000 ₽.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок «Сроки доставки» (Аккордеон) -->
+    <section class="delivery-times-section">
+        <div class="container">
+            <h2>Когда ждать ваш заказ</h2>
+            <p class="subtitle">Примерные сроки доставки в зависимости от региона</p>
+            
+            <div class="accordion">
+                <details class="accordion-item" open>
+                    <summary class="accordion-header">Москва</summary>
+                    <div class="accordion-content">
+                        <p>Заказы, оформленные до 15:00, доставляются на следующий день. Доставка курьером с 10:00 до 22:00. При самовывозе заказ готов к выдаче через 2 часа после оформления.</p>
+                    </div>
+                </details>
+                
+                <details class="accordion-item">
+                    <summary class="accordion-header">Московская область</summary>
+                    <div class="accordion-content">
+                        <p>Доставка курьером — 2-3 дня. Почтой России или СДЭК — 2-4 дня. Учитывайте, что в отдалённые города Подмосковья срок может увеличиться до 5 дней.</p>
+                    </div>
+                </details>
+                
+                <details class="accordion-item">
+                    <summary class="accordion-header">Санкт-Петербург</summary>
+                    <div class="accordion-content">
+                        <p>Почта России — 3-4 дня. СДЭК — 2-3 дня. Отправляем заказы каждый день (кроме воскресенья).</p>
+                    </div>
+                </details>
+                
+                <details class="accordion-item">
+                    <summary class="accordion-header">Регионы (от 500 км от Москвы)</summary>
+                    <div class="accordion-content">
+                        <p>Сроки от 4 до 14 дней в зависимости от удалённости и работы транспортных компаний. Почта России обычно работает дольше, СДЭК и Boxberry — быстрее. Трек-номер высылаем в день отправки.</p>
+                    </div>
+                </details>
+
+                <details class="accordion-item">
+                    <summary class="accordion-header">Дальний Восток, Сибирь</summary>
+                    <div class="accordion-content">
+                        <p>Минимальный срок — 10 дней. Рекомендуем выбирать СДЭК или Boxberry с авиа-доставкой (стоимость выше, но срок сокращается до 5–7 дней).</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок «Отслеживание заказа» -->
+    <section class="tracking-section">
+        <div class="container">
+            <div class="tracking-box">
+                <h2>Где моя посылка?</h2>
+                <p>После отправки мы пришлём вам на почту и в SMS уникальный трек-номер. Вы можете отследить ваш заказ на сайтах транспортных компаний или прямо здесь.</p>
+                
+                <form class="tracking-form" onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Введите номер заказа (например, RU123456789)" required>
+                    <button type="submit" class="btn">Отследить</button>
+                </form>
+
+                <div class="tracking-logos">
+                    <span>📫 Почта России</span>
+                    <span>📦 СДЭК</span>
+                    <span>🏢 Boxberry</span>
+                    <span>🌍 ГдеПосылка</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок «Возврат товара при доставке» -->
+    <section class="returns-section">
+        <div class="container">
+            <h2>Что если что-то пошло не так?</h2>
+            <p class="subtitle" style="max-width: 800px; margin: 0 auto 40px auto;">Мы заботимся о вашем спокойствии. Если при получении вы обнаружили, что упаковка повреждена, товар не соответствует заказу или имеет дефекты — свяжитесь с нами в течение 14 дней. Мы предложим замену или вернём деньги.</p>
+            
+            <div class="returns-grid">
+                <!-- Карточка Возврата 1 -->
+                <div class="return-card">
+                    <div class="return-icon">💥</div>
+                    <h3>Бракованный товар</h3>
+                    <p>Мы вернём 100% стоимости товара и доставки, если товар испорчен во время транспортировки.</p>
+                </div>
+                <!-- Карточка Возврата 2 -->
+                <div class="return-card">
+                    <div class="return-icon">❓</div>
+                    <h3>Ошибочный товар</h3>
+                    <p>Если вы получили не ту специю — мы оперативно отправим правильную за свой счёт.</p>
+                </div>
+                <!-- Карточка Возврата 3 -->
+                <div class="return-card">
+                    <div class="return-icon">🏷️</div>
+                    <h3>Передумали</h3>
+                    <p>Вы можете вернуть товар надлежащего качества в течение 14 дней при сохранении упаковки (за вычетом расходов на логистику).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+  <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo-title" style="color: var(--turmeric-gold); margin-bottom: 10px;">Spice House</div>
+                    <p style="font-size: 14px; margin-bottom: 15px;">Дом, где рождается вкус</p>
+                    <p>Подпишитесь на рассылку и получите скидку 10% на первый заказ:</p>
+                    <form class="subscribe-form">
+                        <input type="email" placeholder="Ваш Email">
+                        <button type="submit" class="btn">Подписаться</button>
+                    </form>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Оплата и доставка</a></li>
+                        <li><a href="#">Возврат</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#">Как сделать заказ</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>📞 +7 (495) 123-45-67</li>
+                        <li>✉️ info@spicehouse.ru</li>
+                        <li>📍 г. Москва, ул. Ароматная, д. 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Spice House. Все права защищены.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Плавающая корзина -->
+    <div class="floating-cart" onclick="openCartModal()">
+        🛒 <span id="floating-cart-count" class="cart-badge">0</span>
+    </div>
+
+    <!-- Универсальное модальное окно -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content-box">
+            <span class="close-modal" onclick="closeModal('modal-overlay')">✖</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Подключаем общий скрипт корзины -->
+    <script src="script.js"></script>
+
+</body>
+</html>
